@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVision — Подача резюме</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Шрифт и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="page">
+
+    <header class="page__header">
+        <div class="logo">
+            <div class="logo__icon">C</div>
+            <span class="logo__text">CVision</span>
+        </div>
+    </header>
+
+    <main class="page__main">
+        <article class="card">
+            <!-- Шапка карточки с паттерном -->
+            <div class="card__header">
+                <h1 class="card__title">Новый этап карьеры</h1>
+                <p class="card__subtitle">Заполните профиль и отправьте нам</p>
+            </div>
+
+            <form class="form" id="cvForm">
+                <!-- ФИО и Роль -->
+                <div class="form__row">
+                    <div class="form__group">
+                        <label class="form__label">ФИО</label>
+                        <input type="text" class="form__input" placeholder="Иванов Иван" required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label">Желаемая роль</label>
+                        <input type="text" class="form__input" placeholder="Например: Python Backend Developer" required>
+                    </div>
+                </div>
+
+                <!-- Блок табов -->
+                <div class="tabs">
+                    <div class="tabs__nav">
+                        <button type="button" class="tabs__btn tabs__btn--active" data-tab="text">Свободный текст</button>
+                        <button type="button" class="tabs__btn" data-tab="file">Загрузить файл</button>
+                    </div>
+                    
+                    <!-- Контент: Текст -->
+                    <div class="tabs__content tabs__content--active" id="tab-text">
+                        <textarea class="form__textarea" 
+                            placeholder="Расскажите о своем опыте словами. Например:&#10;2 года пишу на python&#10;Использовал в проектах:&#10;FastAPI&#10;Docker&#10;SQL"></textarea>
+                        <div class="form__hint">
+                            <i class="fa-solid fa-magic form__hint-icon"></i>
+                            Автоматический анализ навыков
+                        </div>
+                    </div>
+
+                    <!-- Контент: Файл -->
+                    <div class="tabs__content" id="tab-file">
+                        <label class="file-upload">
+                            <i class="fa-solid fa-cloud-arrow-up file-upload__icon"></i>
+                            <span class="file-upload__text">Перетащите PDF сюда или нажмите</span>
+                            <input type="file" class="file-upload__input" accept=".pdf">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Контакты -->
+                <div class="form__group">
+                    <label class="form__label">Контакты</label>
+                    <div class="form__input-wrapper">
+                        <i class="fa-brands fa-telegram form__input-icon"></i>
+                        <input type="text" class="form__input form__input--with-icon" placeholder="@username или телефон" required>
+                    </div>
+                </div>
+
+                <!-- Кнопка отправки -->
+                <button type="submit" class="form__button" id="submitBtn">Отправить</button>
+            </form>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
